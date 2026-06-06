@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoApply AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      min-height: 400px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #FFFFFF;
+      color: #1C1C1E;
+    }
+
+    .header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #1D9E75, #0F6E56);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header .logo {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px;
+    }
+    .header h1 { font-size: 16px; font-weight: 700; }
+    .header .subtitle { font-size: 11px; opacity: 0.85; }
+
+    .content { padding: 16px 20px; }
+
+    /* Login form */
+    .login-section { padding: 20px; }
+    .login-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .login-section p { font-size: 13px; color: #6B6B6B; margin-bottom: 16px; }
+    .login-section input {
+      width: 100%; padding: 10px 14px; border: 1px solid #E5E5EA;
+      border-radius: 10px; font-size: 13px; margin-bottom: 10px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .login-section input:focus { border-color: #1D9E75; }
+    .login-section button {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #1D9E75, #0F6E56);
+      color: white; font-weight: 600; font-size: 14px; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .login-section button:hover { opacity: 0.9; }
+    .login-section .link { text-align: center; margin-top: 12px; font-size: 12px; color: #6B6B6B; }
+    .login-section .link a { color: #1D9E75; text-decoration: none; font-weight: 600; }
+
+    /* Dashboard view */
+    .profile-card {
+      background: #F8F9FA; border-radius: 14px; padding: 14px;
+      margin-bottom: 14px;
+    }
+    .profile-card .name { font-weight: 700; font-size: 15px; }
+    .profile-card .phone { font-size: 12px; color: #6B6B6B; }
+    .profile-card .progress {
+      margin-top: 10px; height: 6px; background: #E5E5EA;
+      border-radius: 3px; overflow: hidden;
+    }
+    .profile-card .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #1D9E75, #34D399);
+      border-radius: 3px; transition: width 0.5s;
+    }
+    .profile-card .progress-label {
+      font-size: 11px; color: #6B6B6B; margin-top: 4px;
+      display: flex; justify-content: space-between;
+    }
+
+    .form-status {
+      background: #E1F5EE; border-radius: 14px; padding: 14px;
+      margin-bottom: 14px;
+    }
+    .form-status.no-form { background: #F8F9FA; }
+    .form-status h3 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-status p { font-size: 12px; color: #6B6B6B; }
+    .form-status .count { font-size: 28px; font-weight: 800; color: #1D9E75; }
+
+    .fill-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #1D9E75, #0F6E56);
+      color: white; font-weight: 700; font-size: 15px; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center;
+      justify-content: center; gap: 8px;
+      box-shadow: 0 4px 15px rgba(29, 158, 117, 0.3);
+    }
+    .fill-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(29, 158, 117, 0.4); }
+    .fill-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .no-submit-notice {
+      text-align: center; font-size: 11px; color: #9CA3AF;
+      margin-top: 10px; display: flex; align-items: center;
+      justify-content: center; gap: 4px;
+    }
+
+    .quick-links {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-top: 14px;
+    }
+    .quick-link {
+      padding: 10px; border-radius: 10px; border: 1px solid #E5E5EA;
+      text-decoration: none; color: #1C1C1E; font-size: 12px;
+      font-weight: 500; text-align: center; transition: all 0.2s;
+      cursor: pointer; background: white;
+    }
+    .quick-link:hover { background: #F8F9FA; border-color: #1D9E75; }
+    .quick-link .emoji { font-size: 18px; display: block; margin-bottom: 4px; }
+
+    .error-msg {
+      background: #FEE2E2; color: #7F1D1D; padding: 8px 12px;
+      border-radius: 8px; font-size: 12px; margin-bottom: 10px;
+    }
+
+    .footer {
+      padding: 12px 20px; border-top: 1px solid #F0F0F0;
+      text-align: center; font-size: 10px; color: #9CA3AF;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">A</div>
+    <div>
+      <h1>AutoApply AI</h1>
+      <div class="subtitle">Ek click mein form bharo</div>
+    </div>
+  </div>
+
+  <div id="app">
+    <div class="content" style="text-align: center; padding: 40px 20px;">
+      <p style="color: #6B6B6B;">Loading...</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    🔒 Data encrypted · Never auto-submit
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "AutoApply AI",
+  "version": "1.0.0",
+  "description": "Kisi bhi form ko 1 click mein fill karo — AI-powered form filler for Indian students",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "web_accessible_resources": [{
+    "resources": ["review-panel.html"],
+    "matches": ["<all_urls>"]
+  }]
+}

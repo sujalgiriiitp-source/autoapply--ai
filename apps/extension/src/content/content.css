@@ -1,0 +1,209 @@
+/* AutoApply AI — Content Script Styles */
+
+/* Floating action button injected into pages with forms */
+#autoapply-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1D9E75 0%, #0F6E56 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(29, 158, 117, 0.4);
+  transition: all 0.3s ease;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#autoapply-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px rgba(29, 158, 117, 0.5);
+}
+
+#autoapply-fab .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #534AB7;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+/* Review panel side drawer */
+#autoapply-review-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 90vw;
+  z-index: 9999999;
+  background: white;
+  box-shadow: -4px 0 30px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow-y: auto;
+}
+
+#autoapply-review-panel.open {
+  transform: translateX(0);
+}
+
+#autoapply-review-panel .panel-header {
+  padding: 20px;
+  border-bottom: 1px solid #E5E5EA;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+
+#autoapply-review-panel .panel-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1C1C1E;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#autoapply-review-panel .panel-header .logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1D9E75, #0F6E56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+#autoapply-review-panel .close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  color: #6B6B6B;
+  transition: background 0.2s;
+}
+
+#autoapply-review-panel .close-btn:hover {
+  background: #F8F9FA;
+}
+
+#autoapply-review-panel .match-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid #F0F0F0;
+  transition: background 0.2s;
+}
+
+#autoapply-review-panel .match-item:hover {
+  background: #F8F9FA;
+}
+
+#autoapply-review-panel .match-label {
+  font-size: 12px;
+  color: #6B6B6B;
+  margin-bottom: 4px;
+}
+
+#autoapply-review-panel .match-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1C1C1E;
+  padding: 8px 12px;
+  border: 1px solid #E5E5EA;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#autoapply-review-panel .match-value:focus {
+  border-color: #1D9E75;
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+}
+
+#autoapply-review-panel .confidence {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+#autoapply-review-panel .confidence.high {
+  background: #E1F5EE;
+  color: #0F6E56;
+}
+
+#autoapply-review-panel .confidence.medium {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+#autoapply-review-panel .confidence.low {
+  background: #FEE2E2;
+  color: #7F1D1D;
+}
+
+#autoapply-review-panel .panel-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #E5E5EA;
+  position: sticky;
+  bottom: 0;
+  background: white;
+}
+
+#autoapply-review-panel .fill-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1D9E75, #0F6E56);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#autoapply-review-panel .fill-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+#autoapply-review-panel .no-submit-notice {
+  text-align: center;
+  font-size: 11px;
+  color: #9CA3AF;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}

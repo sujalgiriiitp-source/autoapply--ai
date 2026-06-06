@@ -1,0 +1,187 @@
+// =============================================
+// AutoApply AI — Database Schema (Prisma)
+// =============================================
+// Using SQLite for local dev; switch provider to
+// "postgresql" for production deployment.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// --- Users & Auth ---
+
+model User {
+  id                 String        @id @default(uuid())
+  phone              String        @unique
+  email              String?       @unique
+  passwordHash       String
+  isVerified         Boolean       @default(false)
+  languagePreference String        @default("hi")
+  createdAt          DateTime      @default(now())
+  lastLogin          DateTime?
+  
+  profile      Profile?
+  education    Education[]
+  documents    Document[]
+  applications Application[]
+  auditLogs    AuditLog[]
+  otpCodes     OTPCode[]
+  
+  @@map("users")
+}
+
+model OTPCode {
+  id        String   @id @default(uuid())
+  userId    String
+  code      String
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("otp_codes")
+}
+
+// --- Profile ---
+
+model Profile {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  fullName         String?
+  fullNameHindi    String?
+  dob              DateTime?
+  gender           String?    // male/female/other
+  category         String?    // SC/ST/OBC/EWS/GENERAL
+  religion         String?
+  nationality      String   @default("Indian")
+  fatherName       String?
+  motherName       String?
+  guardianName     String?
+  fatherOccupation String?
+  annualIncome     Int?
+  phone            String?
+  email            String?
+  aadhaarLast4     String?  // NEVER store full Aadhaar
+  addressLine1     String?
+  addressLine2     String?
+  villageTown      String?
+  district         String?
+  state            String?
+  pincode          String?
+  domicileState    String?
+  updatedAt        DateTime @updatedAt
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("profiles")
+}
+
+// --- Education (multiple entries per user) ---
+
+model Education {
+  id              String   @id @default(uuid())
+  userId          String
+  level           String   // 10th/12th/UG/PG/Diploma/PhD
+  boardUniversity String?
+  institutionName String?
+  yearOfPassing   Int?
+  percentage      Float?
+  marksObtained   Int?
+  totalMarks      Int?
+  rollNumber      String?
+  subjects        String?
+  isCurrent       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("education")
+}
+
+// --- Documents ---
+
+model Document {
+  id               String   @id @default(uuid())
+  userId           String
+  docType          String   // photo/signature/aadhaar/marksheet_10th/etc.
+  originalFilename String
+  storedPath       String   // Encrypted S3/local path
+  fileSizeKb       Int
+  mimeType         String
+  source           String   @default("upload") // upload/digilocker
+  isVerified       Boolean  @default(false)
+  uploadedAt       DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("documents")
+}
+
+// --- Applications Tracker ---
+
+model Application {
+  id             String    @id @default(uuid())
+  userId         String
+  scholarshipId  String?
+  formUrl        String?
+  formName       String
+  status         String    @default("draft") // draft/filled/submitted/approved/rejected
+  filledAt       DateTime?
+  submittedAt    DateTime?
+  notes          String?
+  createdAt      DateTime  @default(now())
+  
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship Scholarship? @relation(fields: [scholarshipId], references: [id])
+  
+  @@map("applications")
+}
+
+// --- Scholarships Database ---
+
+model Scholarship {
+  id                  String    @id @default(uuid())
+  name                String
+  provider            String
+  portalUrl           String?
+  amount              Int?       // per year in INR
+  categoryEligibility String     @default("[]") // JSON array: ["SC","ST","OBC","EWS","GENERAL"]
+  minPercentage       Float?
+  maxIncome           Int?
+  applicableStates    String     @default("[]") // JSON array
+  applicableCourses   String     @default("[]") // JSON array
+  deadline            DateTime?
+  isCentralGovt       Boolean    @default(false)
+  isStateGovt         Boolean    @default(false)
+  isPrivate           Boolean    @default(false)
+  lastUpdated         DateTime   @updatedAt
+  
+  applications Application[]
+  
+  @@map("scholarships")
+}
+
+// --- Audit Logs (Security) ---
+
+model AuditLog {
+  id             String   @id @default(uuid())
+  userId         String
+  action         String   // form_fill/document_upload/profile_update/login
+  formUrl        String?
+  fieldsDetected Int?
+  fieldsFilled   Int?
+  ipAddress      String?
+  userAgent      String?
+  metadata       String?  // JSON string for extra data
+  createdAt      DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("audit_logs")
+}
